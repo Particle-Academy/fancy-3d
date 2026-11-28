@@ -2,6 +2,7 @@ import type { ReactNode, CSSProperties } from "react";
 import type { ViewportState } from "../hooks/use-pan-zoom";
 import type { NodeRect } from "../hooks/use-node-registry";
 import type { CanvasEngineSpec, EngineHandle } from "./Canvas.engine";
+import type { FullscreenChangeMeta, FullscreenLabels } from "../fullscreen";
 
 export type { ViewportState } from "../hooks/use-pan-zoom";
 export type { CanvasEngine, CanvasEngineSpec, EngineHandle } from "./Canvas.engine";
@@ -61,6 +62,15 @@ export interface CanvasProps {
    * etc. The active engine is exposed via `useCanvas().engine`.
    */
   engine?: CanvasEngineSpec;
+  /**
+   * Controlled full screen. The whole canvas container goes full screen (the
+   * Fullscreen API, else a fixed full-viewport box), minimap and controls
+   * included; `<Canvas.Controls>` shows the toggle.
+   */
+  fullscreen?: boolean;
+  defaultFullscreen?: boolean;
+  onFullscreenChange?: (fullscreen: boolean, meta: FullscreenChangeMeta) => void;
+  fullscreenLabels?: Partial<FullscreenLabels>;
   className?: string;
   style?: CSSProperties;
 }
@@ -106,4 +116,6 @@ export interface CanvasControlsProps {
   showZoomOut?: boolean;
   showReset?: boolean;
   showFitAll?: boolean;
+  /** The full-screen toggle. Default true. */
+  showFullscreen?: boolean;
 }

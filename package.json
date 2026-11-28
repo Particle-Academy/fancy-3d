@@ -1,6 +1,6 @@
 {
   "name": "@particle-academy/fancy-3d",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Engine-agnostic 3D core for Particle Academy — Scene types, the <Canvas> surface, and a DOM/CSS-3D renderer. WebGL renderers (Babylon, three.js, …) ship as separate `@particle-academy/fancy-3d-<engine>` packages.",
   "repository": {
     "type": "git",
@@ -41,6 +41,16 @@
       "require": {
         "types": "./dist/canvas/index.d.cts",
         "default": "./dist/canvas/index.cjs"
+      }
+    },
+    "./fullscreen": {
+      "import": {
+        "types": "./dist/fullscreen.d.ts",
+        "default": "./dist/fullscreen.js"
+      },
+      "require": {
+        "types": "./dist/fullscreen.d.cts",
+        "default": "./dist/fullscreen.cjs"
       }
     }
   },

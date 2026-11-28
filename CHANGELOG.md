@@ -15,6 +15,40 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-28
+
+### Added
+
+- **Full screen for every viewer, in one place: `@particle-academy/fancy-3d/fullscreen`**
+  (also on the root entry). `useFullscreen(ref, options)` full-screens the
+  viewer's ROOT container, not the bare canvas, so the controls overlay,
+  labels, breadcrumbs and anything else rendered inside it come along. It uses
+  the Fullscreen API (and Safari's prefixed one), and where that is missing or
+  refused (iPhone Safari, an iframe without `allow="fullscreen"`, an agent
+  asking without a user gesture) an `"expanded"` mode: a fixed, full-viewport
+  box. Esc and the button both exit; the root's resize reaches every renderer
+  (a `resize` event is sent too); the canvas keeps keyboard focus across the
+  switch. Controlled with `fullscreen` / `onFullscreenChange(on, { source })`,
+  `setFullscreen` as the handle method, `data-fancy-3d-fullscreen` on the root
+  and `data-fancy-3d-fullscreen-button` on `<FullscreenButton>`. Also
+  `FullscreenContext`, `useFullscreenContext`, `nativeFullscreenSupported`. It
+  depends on React alone. fancy-3d-three, fancy-3d-babylon and fancy-graph use
+  it. See `docs/fullscreen.md`.
+- **The DOM `<Canvas>` goes full screen**: `fullscreen`, `defaultFullscreen`,
+  `onFullscreenChange` and `fullscreenLabels` props, and `<Canvas.Controls>`
+  has a full-screen toggle (`showFullscreen`, default true). The minimap and the
+  controls stay inside.
+
+### Changed
+
+- **`<Canvas.Controls>`'s Fit all button wears a `Scan` icon, not `Maximize`.**
+  `Maximize` is the full-screen icon, so the toolbar read as having a
+  full-screen button it did not have. **Nothing to do**, unless a test looked
+  for `.lucide-maximize`: select it by `aria-label="Fit all"` instead.
+- The build splits shared code into chunks (`splitting: true`), so the root,
+  `./canvas` and `./fullscreen` entries share one `FullscreenContext` under
+  both ESM and CJS. **Nothing to do.**
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

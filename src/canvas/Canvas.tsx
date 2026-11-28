@@ -12,6 +12,7 @@ import { domEngine } from "./engines/dom";
 import type { CanvasEngine, CanvasEngineSpec, EngineHandle } from "./Canvas.engine";
 import type { CanvasProps } from "./Canvas.types";
 import { FIT_PADDING, fitZoom } from "../frame";
+import { FullscreenContext, useFullscreen } from "../fullscreen";
 
 // fancy-3d ships only the engine-agnostic core + the DOM engine.
 // WebGL engines live in companion packages (e.g. @particle-academy/fancy-3d-babylon)
@@ -39,6 +40,10 @@ function CanvasRoot({
   snapToGrid = false,
   fitOnMount = false,
   engine: engineSpec,
+  fullscreen,
+  defaultFullscreen,
+  onFullscreenChange,
+  fullscreenLabels,
   className,
   style,
 }: CanvasProps) {
@@ -46,6 +51,8 @@ function CanvasRoot({
   const [viewport, setViewport] = useControllableState(controlledViewport, defaultViewport, onViewportChange);
   const { registerNode, unregisterNode, nodeRects, version: registryVersion } = useNodeRegistry();
   const [engineHandle, setEngineHandle] = useState<EngineHandle | null>(null);
+  // The whole container goes full screen, so the minimap and controls come along.
+  const fs = useFullscreen(containerRef, { fullscreen, defaultFullscreen, onFullscreenChange, labels: fullscreenLabels });
 
   // Mount the chosen engine once per spec change. Default "dom" engine is a
   // no-op so this does not affect existing consumers.
@@ -143,6 +150,7 @@ function CanvasRoot({
   });
 
   return (
+    <FullscreenContext.Provider value={fs}>
     <CanvasContext.Provider value={ctx}>
       <div
         ref={containerRef}
@@ -226,6 +234,7 @@ function CanvasRoot({
         {overlays}
       </div>
     </CanvasContext.Provider>
+    </FullscreenContext.Provider>
   );
 }
 

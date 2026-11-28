@@ -104,3 +104,28 @@ export { SCENE_PALETTES, DARK_THEME_SELECTOR, resolveSceneTheme, scenePalette } 
 export type { SceneTheme, ScenePalette } from "./theme";
 export { paintWidget } from "./paint";
 export type { PaintWidgetOptions } from "./paint";
+
+/**
+ * Full screen for every viewer: the viewer's root container goes full screen
+ * (the Fullscreen API, else a fixed full-viewport box), so its overlays come
+ * along. Also at `@particle-academy/fancy-3d/fullscreen`, which depends on
+ * React alone; both paths share one `FullscreenContext`.
+ */
+export {
+  DEFAULT_FULLSCREEN_LABELS,
+  FullscreenButton,
+  FullscreenContext,
+  nativeFullscreenSupported,
+  useFullscreen,
+  useFullscreenContext,
+} from "./fullscreen";
+export type {
+  FullscreenButtonPlacement,
+  FullscreenButtonProps,
+  FullscreenChangeMeta,
+  FullscreenController,
+  FullscreenLabels,
+  FullscreenMode,
+  FullscreenSource,
+  UseFullscreenOptions,
+} from "./fullscreen";

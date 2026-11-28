@@ -1,4 +1,5 @@
-import { ZoomIn, ZoomOut, Maximize, RotateCcw } from "lucide-react";
+import { ZoomIn, ZoomOut, Scan, RotateCcw } from "lucide-react";
+import { FullscreenButton } from "../fullscreen";
 import { cn } from "../utils/cn";
 import { useCanvas } from "./Canvas.context";
 import type { CanvasControlsProps } from "./Canvas.types";
@@ -9,6 +10,7 @@ export function CanvasControls({
   showZoomOut = true,
   showReset = true,
   showFitAll = true,
+  showFullscreen = true,
 }: CanvasControlsProps) {
   const { setViewport, nodeRects, containerRef } = useCanvas();
 
@@ -68,8 +70,16 @@ export function CanvasControls({
       )}
       {showFitAll && (
         <button type="button" onClick={fitAll} className={btnClass} aria-label="Fit all">
-          <Maximize size={16} />
+          {/* Not Maximize: that is the full-screen icon, and the toolbar now has a real one. */}
+          <Scan size={16} />
         </button>
+      )}
+      {showFullscreen && (
+        <FullscreenButton
+          placement="inline"
+          className={btnClass}
+          style={{ border: "none", background: "transparent", color: "inherit" }}
+        />
       )}
     </div>
   );

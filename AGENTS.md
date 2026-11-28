@@ -38,6 +38,7 @@ key; MCP id `fancy-ui`). This package's registry slugs (`package` = `fancy-3d`):
 | `@particle-academy/fancy-3d` | `Scene` types (`Scene`, `WidgetSpec`, `WidgetAdapter`), plus `Canvas` / `useCanvas` |
 | `@particle-academy/fancy-3d/canvas` | the engine-pluggable `<Canvas>` (`Canvas.Node`, `useCanvas`) |
 | `@particle-academy/fancy-3d/dom` | `domAdapter`: renders a `Scene` widget as react-fancy components |
+| `@particle-academy/fancy-3d/fullscreen` | `useFullscreen(ref, opts)`, `FullscreenButton`, `FullscreenContext`: full screen for a viewer's root container, used by every fancy-3d viewer and by fancy-graph ([docs/fullscreen.md](./docs/fullscreen.md)). React only |
 | `@particle-academy/fancy-3d` (shared rendering contract) | `SCENE_PALETTES` / `resolveSceneTheme` (theme), `PX_PER_UNIT` / `sceneToWorld` (unit scale and layout), `fitZoom` / `frameScene` (camera framing), `paintWidget` (the card painter every WebGL adapter uses) |
 
 - **`<Canvas>` defaults to `engine="dom"`** (CSS-3D, no WebGL). Pass

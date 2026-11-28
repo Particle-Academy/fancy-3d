@@ -92,6 +92,10 @@ if (engine?.name === "babylon") {
 | gridColor | `string` | `'rgb(161 161 170 / 0.3)'` | Any CSS color for grid dots/lines |
 | snapToGrid | `boolean` | `false` | Snap dragged nodes to the grid |
 | fitOnMount | `boolean` | `false` | Auto-fit all nodes into view on mount |
+| fullscreen | `boolean` | - | Controlled full screen: the whole container (minimap and controls included) goes full screen. See [fullscreen.md](./fullscreen.md) |
+| defaultFullscreen | `boolean` | `false` | Initial full screen (uncontrolled) |
+| onFullscreenChange | `(on: boolean, meta: { source }) => void` | - | Every requested change: `"user"` (button, Esc), `"api"`, `"browser"` (left the browser's full screen) |
+| fullscreenLabels | `{ enter?: string; exit?: string }` | English | Accessible names of the toggle |
 | className | `string` | - | Additional CSS classes |
 | style | `CSSProperties` | - | Inline styles |
 
@@ -133,6 +137,7 @@ if (engine?.name === "babylon") {
 | showZoomOut | `boolean` | - | Show zoom-out button |
 | showReset | `boolean` | - | Show reset-viewport button |
 | showFitAll | `boolean` | - | Show fit-all button |
+| showFullscreen | `boolean` | `true` | Show the full-screen toggle (`data-fancy-3d-fullscreen-button`) |
 | className | `string` | - | Additional CSS classes |
 
 ### Canvas.Minimap

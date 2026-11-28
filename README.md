@@ -16,6 +16,7 @@
 ## What's inside
 
 - **`<Canvas>`** — engine-pluggable 2D pan/zoom surface. **Defaults to `engine="dom"`** (CSS3D matrix projection, no WebGL dependency). Opt into a WebGL backend by passing an adapter engine — `babylonEngine` from `@particle-academy/fancy-3d-babylon/engine` or `threeEngine` from `@particle-academy/fancy-3d-three/engine` — or any object implementing `CanvasEngine` (native canvas / WebXR / your own). The 2D node graph and the 3D scene root live alongside each other; this is the foundation for hybrid 2D-in-3D and MR scenes.
+- **Full screen for every viewer** (`@particle-academy/fancy-3d/fullscreen`) — `useFullscreen` + `FullscreenButton`: the viewer's root container goes full screen with its overlays, through the Fullscreen API or, where that is missing (iPhone Safari), a fixed full-viewport mode. The DOM `<Canvas>`, both adapters' `<Stage>` / `<SceneView>` and fancy-graph's views use it. See [`docs/fullscreen.md`](./docs/fullscreen.md).
 - **Shape primitives, layout helpers, JSON-friendly Scene types** — terse, agent-authorable scene descriptions; engine-agnostic.
 - **`<Stage>` / `<Monitor>`** — the React 3D scene components ship from the **adapter packages** (`@particle-academy/fancy-3d-babylon/react`, `@particle-academy/fancy-3d-three/react`), *not* from fancy-3d core, since they need a concrete WebGL engine. Extruded cards are a mesh primitive there (`createCard3D` from the adapter's root entry), not a React component. (`<Monitor>` was `<Screen>` before v0.3.0.)
 
