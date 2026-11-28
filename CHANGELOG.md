@@ -28,7 +28,9 @@ upgrading.
   asking without a user gesture) an `"expanded"` mode: a fixed, full-viewport
   box. Esc and the button both exit; the root's resize reaches every renderer
   (a `resize` event is sent too); the canvas keeps keyboard focus across the
-  switch. Controlled with `fullscreen` / `onFullscreenChange(on, { source })`,
+  switch; a transparent root takes the page's background while full screen,
+  so the browser's black backdrop (or the page) never shows through. Controlled
+  with `fullscreen` / `onFullscreenChange(on, { source })`,
   `setFullscreen` as the handle method, `data-fancy-3d-fullscreen` on the root
   and `data-fancy-3d-fullscreen-button` on `<FullscreenButton>`. Also
   `FullscreenContext`, `useFullscreenContext`, `nativeFullscreenSupported`.

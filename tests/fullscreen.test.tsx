@@ -412,6 +412,35 @@ describe("useFullscreen: the fallback (no Fullscreen API, e.g. iOS Safari)", () 
   });
 });
 
+describe("useFullscreen: background", () => {
+  it("a transparent root takes the page's background while full screen (no black backdrop, no page showing through)", async () => {
+    document.body.style.backgroundColor = "rgb(250, 250, 250)";
+    const view = mount(<Viewer />);
+    act(() => button().click());
+    await flush();
+    expect(viewer().style.backgroundColor).toBe("rgb(250, 250, 250)");
+    act(() => button().click());
+    await flush();
+    expect(viewer().style.backgroundColor).toBe("");
+    document.body.style.backgroundColor = "";
+    view.unmount();
+  });
+
+  it("falls back to white when nothing above has a colour, and leaves a root with its own colour alone", async () => {
+    const view = mount(<Viewer />);
+    act(() => button().click());
+    await flush();
+    expect(viewer().style.backgroundColor).toBe("rgb(255, 255, 255)");
+    act(() => button().click());
+    await flush();
+    viewer().style.backgroundColor = "rgb(1, 2, 3)";
+    act(() => button().click());
+    await flush();
+    expect(viewer().style.backgroundColor).toBe("rgb(1, 2, 3)");
+    view.unmount();
+  });
+});
+
 describe("useFullscreen: enabled", () => {
   it("enabled: false touches nothing: no handle attribute, no full screen", async () => {
     const view = mount(<Viewer options={{ enabled: false, defaultFullscreen: true }} />);

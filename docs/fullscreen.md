@@ -32,6 +32,10 @@ GraphView3D) or inside `<Canvas>`.
 - **Focus.** The button does not take focus on a pointer click, so the canvas
   keeps the camera keys; whatever had focus inside the viewer keeps it across the
   switch, and focus moves into the viewer when it was outside.
+- **Background.** A root with a transparent background takes the first opaque
+  background above it (white if none) while full screen, and gets its own back
+  on exit: otherwise native mode shows the browser's black backdrop through it
+  and expanded mode shows the page. A root with its own colour keeps it.
 - **Popups.** In native mode only the full-screen element is painted. react-fancy
   6.32.0+ portals follow `document.fullscreenElement`, so menus, listboxes and
   tooltips opened from the viewer stay visible. In expanded mode they stay in

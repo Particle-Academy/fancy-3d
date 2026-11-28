@@ -167,7 +167,24 @@ const EXPANDED: Array<[keyof CSSStyleDeclaration & string, string]> = [
   ["boxSizing", "border-box"],
 ];
 
-const FOCUS_TARGET = "canvas[tabindex], [tabindex='0'], button:not([disabled])";
+function isTransparent(color: string): boolean {
+  if (!color || color === "transparent") return true;
+  const m = /rgba?\(([^)]+)\)/.exec(color);
+  if (!m) return false;
+  const parts = m[1].split(/[\s,/]+/).filter(Boolean);
+  return parts.length === 4 && Number.parseFloat(parts[3]) === 0;
+}
+
+/** The first opaque background above `el` (the page's surface), else white. */
+function surfaceBehind(el: HTMLElement): string {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    const c = getComputedStyle(p).backgroundColor;
+    if (!isTransparent(c)) return c;
+  }
+  return "rgb(255, 255, 255)";
+}
+
+const FOCUS_TARGET ="canvas[tabindex], [tabindex='0'], button:not([disabled])";
 
 /**
  * Full screen for the element `ref` points at: the viewer's root container.
@@ -251,10 +268,25 @@ export function useFullscreen<T extends HTMLElement>(ref: RefObject<T | null>, o
     }
   };
 
+  // A transparent root would show the browser's black backdrop (native) or the
+  // page through it (expanded): give it the page's own surface while full screen.
+  const backdrop = useRef<string | null>(null);
+  const applyBackdrop = (el: HTMLElement) => {
+    if (backdrop.current !== null || !isTransparent(getComputedStyle(el).backgroundColor)) return;
+    backdrop.current = el.style.backgroundColor;
+    el.style.backgroundColor = surfaceBehind(el);
+  };
+  const restoreBackdrop = (el: HTMLElement) => {
+    if (backdrop.current === null) return;
+    el.style.backgroundColor = backdrop.current;
+    backdrop.current = null;
+  };
+
   const enterDom = (el: HTMLElement) => {
     if (actual.current !== null) return;
     rememberFocus(el);
     el.setAttribute("data-fancy-3d-fullscreen", "true");
+    applyBackdrop(el);
     if (latest.current.modeOption === "auto" && nativeFullscreenSupported(el)) {
       actual.current = "pending";
       requestNative(el).then(
@@ -287,6 +319,7 @@ export function useFullscreen<T extends HTMLElement>(ref: RefObject<T | null>, o
       if (fullscreenElement() === el) exitNative();
     }
     collapse(el);
+    restoreBackdrop(el);
     el.setAttribute("data-fancy-3d-fullscreen", "false");
     el.removeAttribute("data-fancy-3d-fullscreen-mode");
     setMode(null);
@@ -309,6 +342,7 @@ export function useFullscreen<T extends HTMLElement>(ref: RefObject<T | null>, o
       } else if (actual.current === "native") {
         // Left through the browser: Esc, F11, the close pill.
         actual.current = null;
+        restoreBackdrop(el);
         el.setAttribute("data-fancy-3d-fullscreen", "false");
         el.removeAttribute("data-fancy-3d-fullscreen-mode");
         setMode(null);
