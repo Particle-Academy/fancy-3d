@@ -51,6 +51,11 @@ upgrading.
 - The build splits shared code into chunks (`splitting: true`), so the root,
   `./canvas` and `./fullscreen` entries share one `FullscreenContext` under
   both ESM and CJS. **Nothing to do.**
+- **`lucide-react` is now a declared dependency (`^0.511.0`, the range
+  react-fancy uses) and is no longer bundled.** `<Canvas.Controls>` imported
+  its icons without declaring the package, so the build inlined them by
+  accident. The dist now imports `lucide-react`, and your package manager
+  shares one copy with react-fancy. **Nothing to do.**
 
 ## [0.6.0] - 2026-11-28
 

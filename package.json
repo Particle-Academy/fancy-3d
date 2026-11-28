@@ -78,6 +78,9 @@
     "spatial",
     "engine-agnostic"
   ],
+  "dependencies": {
+    "lucide-react": "^0.511.0"
+  },
   "peerDependencies": {
     "@particle-academy/react-fancy": ">=3",
     "react": "^19.0.0",
