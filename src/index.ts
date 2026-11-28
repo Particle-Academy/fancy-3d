@@ -81,3 +81,26 @@ export type {
   EdgeAnchor,
   GridStyle,
 } from "./canvas";
+
+/**
+ * Theme, unit scale and camera framing — defined once, here, and honoured by
+ * every renderer: the DOM `<Canvas>` fits with `fitZoom`, and the WebGL
+ * adapters place nodes with `sceneToWorld`, aim with `frameScene` and paint
+ * cards with `paintWidget` in the scene palette.
+ */
+export {
+  PX_PER_UNIT,
+  DEFAULT_NODE_SIZE,
+  FIT_PADDING,
+  FIT_MAX_ZOOM,
+  nodeSize,
+  sceneBounds,
+  fitZoom,
+  sceneToWorld,
+  frameScene,
+} from "./frame";
+export type { SceneBounds, WorldPlacement, SceneFrame, SceneFrameOptions } from "./frame";
+export { SCENE_PALETTES, DARK_THEME_SELECTOR, resolveSceneTheme, scenePalette } from "./theme";
+export type { SceneTheme, ScenePalette } from "./theme";
+export { paintWidget } from "./paint";
+export type { PaintWidgetOptions } from "./paint";

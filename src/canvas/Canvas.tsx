@@ -11,6 +11,7 @@ import { CanvasControls } from "./CanvasControls";
 import { domEngine } from "./engines/dom";
 import type { CanvasEngine, CanvasEngineSpec, EngineHandle } from "./Canvas.engine";
 import type { CanvasProps } from "./Canvas.types";
+import { FIT_PADDING, fitZoom } from "../frame";
 
 // fancy-3d ships only the engine-agnostic core + the DOM engine.
 // WebGL engines live in companion packages (e.g. @particle-academy/fancy-3d-babylon)
@@ -108,12 +109,14 @@ function CanvasRoot({
         maxY = Math.max(maxY, r.y + r.height);
       });
 
-      const padding = 40;
+      // The same fit the WebGL adapters frame their camera with (frameScene),
+      // so a scene shows at one scale on every renderer.
+      const padding = FIT_PADDING;
       const contentW = maxX - minX + padding * 2;
       const contentH = maxY - minY + padding * 2;
       const cw = container.clientWidth;
       const ch = container.clientHeight;
-      const zoom = Math.min(cw / contentW, ch / contentH, 1.5);
+      const zoom = fitZoom({ minX, minY, maxX, maxY }, cw, ch);
       const panX = (cw - contentW * zoom) / 2 - minX * zoom + padding * zoom;
       const panY = (ch - contentH * zoom) / 2 - minY * zoom + padding * zoom;
 

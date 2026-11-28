@@ -38,6 +38,7 @@ key; MCP id `fancy-ui`). This package's registry slugs (`package` = `fancy-3d`):
 | `@particle-academy/fancy-3d` | `Scene` types (`Scene`, `WidgetSpec`, `WidgetAdapter`), plus `Canvas` / `useCanvas` |
 | `@particle-academy/fancy-3d/canvas` | the engine-pluggable `<Canvas>` (`Canvas.Node`, `useCanvas`) |
 | `@particle-academy/fancy-3d/dom` | `domAdapter`: renders a `Scene` widget as react-fancy components |
+| `@particle-academy/fancy-3d` (shared rendering contract) | `SCENE_PALETTES` / `resolveSceneTheme` (theme), `PX_PER_UNIT` / `sceneToWorld` (unit scale and layout), `fitZoom` / `frameScene` (camera framing), `paintWidget` (the card painter every WebGL adapter uses) |
 
 - **`<Canvas>` defaults to `engine="dom"`** (CSS-3D, no WebGL). Pass
   `babylonEngine` (`@particle-academy/fancy-3d-babylon/engine`), `threeEngine`
@@ -45,6 +46,13 @@ key; MCP id `fancy-ui`). This package's registry slugs (`package` = `fancy-3d`):
   `useCanvas().engine.root` is the live engine scene.
 - **A `Scene` is JSON** (`nodes[]` with `id`, `position`, `size`, `widget`;
   `edges[]`), so an agent can emit it directly and any adapter renders it.
+- **One scene, one look, on every engine.** Theme, unit scale and framing are
+  defined here once. Scene coordinates are CSS px (`position` is a node's
+  top-left, `size` its box, default 240 x 150); `sceneToWorld` maps them to a
+  centred, y-up world at `PX_PER_UNIT` px per unit, and `frameScene` gives the
+  camera distance that shows that world at the DOM `<Canvas fitOnMount>` zoom.
+  To render a Scene in WebGL, use an adapter's `<SceneView>` rather than placing
+  meshes and a camera by hand.
 - Reference docs ship in the package under `docs/` (`scene.md`, `Canvas.md`,
   `dom-adapter.md`, `primitives.md`, ...).
 
@@ -58,6 +66,12 @@ key; MCP id `fancy-ui`). This package's registry slugs (`package` = `fancy-3d`):
   `@particle-academy/fancy-inertia`. `<Canvas engine="dom">` renders its node
   tree on the server, but pan/zoom only activates on the client.
 - **Import by subpath** so unused engines never enter the bundle.
+- **Give DOM nodes their `size`.** `Canvas.Node` sizes to its content; set
+  `style={{ width, height }}` from `nodeSize(node)` so the DOM view lays out the
+  same boxes the WebGL `<SceneView>` does.
+- **The theme follows react-fancy's class-based `dark` variant** (`.dark` or
+  `[data-theme="dark"]`). If your app styles dark mode with Tailwind's default
+  `prefers-color-scheme` instead, pass `theme` to `<SceneView>` explicitly.
 - **`Canvas` and `Diagram` used to be in react-fancy** (before its v3). Import
   `Canvas` from here.
 

@@ -15,7 +15,39 @@ upgrading.
 
 ## [Unreleased]
 
+### Added
+
+- **Theme, unit scale and camera framing are now defined once, in the core,
+  for every renderer.** The same Scene rendered very differently on the DOM
+  renderer and the WebGL adapters, because each adapter invented its own
+  colours (always dark), its own unit scale, its own default node size, and
+  left the camera to the app. The core now owns all of it, and
+  `fancy-3d-babylon` / `fancy-3d-three` use it:
+  - `SCENE_PALETTES`, `resolveSceneTheme(theme?, el?)`, `scenePalette()`: light
+    and dark palettes taken from react-fancy's own card surfaces, and the mode
+    read the way react-fancy's `dark` variant reads it (`.dark` or
+    `[data-theme="dark"]` on an ancestor).
+  - `paintWidget(ctx, spec, w, h, opts?)`: the Canvas-2D card painter, moved
+    out of the adapters (which each carried an identical copy). It draws in the
+    scene palette at the DOM card's metrics (16px padding, 12px labels, a 24px
+    KPI value) and scales with the texture, so a card reads the same at any
+    resolution.
+  - `PX_PER_UNIT` (100 scene px per world unit), `DEFAULT_NODE_SIZE`,
+    `nodeSize`, `sceneBounds`, `sceneToWorld(scene)`: one conversion from the
+    Scene's CSS-pixel layout to a centred, y-up world.
+  - `fitZoom`, `FIT_PADDING`, `FIT_MAX_ZOOM`, `frameScene(scene, { width,
+    height, fovY })`: the DOM `<Canvas fitOnMount>` fit, and the front-on camera
+    distance that shows a scene at that same scale in 3D.
+
+  Additive: nothing existing changed shape. Nothing to do; to render a Scene
+  in WebGL the way the DOM renderer shows it, use the adapters' new
+  `<SceneView>`.
+
 ### Changed
+
+- `<Canvas fitOnMount>` now computes its zoom with the exported `fitZoom` (the
+  same padding and 1.5 cap as before), so the WebGL adapters frame with the
+  identical numbers. No visible change; nothing to do.
 
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
