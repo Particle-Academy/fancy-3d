@@ -412,6 +412,59 @@ describe("useFullscreen: the fallback (no Fullscreen API, e.g. iOS Safari)", () 
   });
 });
 
+describe("useFullscreen: user activation", () => {
+  // A request with no user gesture (an agent, a timer) is refused by the browser,
+  // and Chrome logs a console warning every time. Where the browser reports
+  // activation, such a request goes straight to expanded and never asks.
+  let active = false;
+  let asked = 0;
+  beforeEach(() => {
+    active = false;
+    asked = 0;
+    Object.defineProperty(navigator, "userActivation", { configurable: true, get: () => ({ isActive: active, hasBeenActive: active }) });
+    const request = proto.requestFullscreen!;
+    proto.requestFullscreen = function (this: HTMLElement) {
+      asked++;
+      return request.call(this);
+    };
+  });
+  afterEach(() => {
+    delete (navigator as { userActivation?: unknown }).userActivation;
+  });
+
+  it("an agent's request without a gesture expands without calling the Fullscreen API", async () => {
+    const view = mount(<Viewer />);
+    act(() => ctl.setFullscreen(true));
+    await flush();
+    expect(asked).toBe(0);
+    expect(document.fullscreenElement).toBe(null);
+    expect(ctl.mode).toBe("expanded");
+    expect(viewer().getAttribute("data-fancy-3d-fullscreen-mode")).toBe("expanded");
+    view.unmount();
+  });
+
+  it("a click (an active gesture) still takes native full screen", async () => {
+    const view = mount(<Viewer />);
+    active = true;
+    act(() => button().click());
+    await flush();
+    expect(asked).toBe(1);
+    expect(document.fullscreenElement).toBe(viewer());
+    expect(ctl.mode).toBe("native");
+    view.unmount();
+  });
+
+  it("without navigator.userActivation (older browsers) it asks the API, as before", async () => {
+    delete (navigator as { userActivation?: unknown }).userActivation;
+    const view = mount(<Viewer />);
+    act(() => ctl.setFullscreen(true));
+    await flush();
+    expect(asked).toBe(1);
+    expect(ctl.mode).toBe("native");
+    view.unmount();
+  });
+});
+
 describe("useFullscreen: background", () => {
   it("a transparent root takes the page's background while full screen (no black backdrop, no page showing through)", async () => {
     document.body.style.backgroundColor = "rgb(250, 250, 250)";

@@ -15,6 +15,20 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-11-28
+
+### Fixed
+
+- **An agent's full-screen request no longer makes Chrome warn in the console.**
+  A request with no user gesture (an agent through a handle, a timer) still
+  called `requestFullscreen()`, which the browser refuses, and Chrome logged
+  "API can only be initiated by a user gesture" on every such request before
+  the view fell back to expanded. `useFullscreen` now checks
+  `navigator.userActivation.isActive` first (feature-detected) and goes
+  straight to expanded when there is no gesture. A real click still gets the
+  browser's native full screen, and a browser without `navigator.userActivation`
+  asks the API as before. Nothing to do on upgrade.
+
 ## [0.7.0] - 2026-11-28
 
 ### Added

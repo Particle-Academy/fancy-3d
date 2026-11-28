@@ -18,7 +18,8 @@ GraphView3D) or inside `<Canvas>`.
 | Situation | Mode |
 |---|---|
 | The browser offers the Fullscreen API (or Safari's prefixed one) | `"native"`: `root.requestFullscreen()` |
-| No API (iPhone Safari), or the request is refused (no user gesture, an iframe without `allow="fullscreen"`) | `"expanded"`: the root becomes `position: fixed`, full viewport, `z-index` 50, and the page stops scrolling |
+| No API (iPhone Safari), or the request is refused (an iframe without `allow="fullscreen"`) | `"expanded"`: the root becomes `position: fixed`, full viewport, `z-index` 50, and the page stops scrolling |
+| No user gesture: an agent's or a timer's request, where `navigator.userActivation.isActive` is false | `"expanded"`, without asking the API (which would refuse and warn in the console) |
 | `mode: "expanded"` | always expanded |
 
 - **Esc and the button both exit.** In native mode the browser takes Esc; in

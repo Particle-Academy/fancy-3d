@@ -128,6 +128,18 @@ export function nativeFullscreenSupported(el?: HTMLElement | null): boolean {
   return typeof target.requestFullscreen === "function" || typeof target.webkitRequestFullscreen === "function";
 }
 
+/**
+ * Whether the page has no transient user activation right now: an agent's or a
+ * timer's request, which the browser would refuse (and Chrome would warn about
+ * in the console). False where the browser cannot tell (no
+ * `navigator.userActivation`), so those still try the API.
+ */
+function lacksUserGesture(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = (navigator as Navigator & { userActivation?: { isActive?: boolean } }).userActivation;
+  return ua !== undefined && ua !== null && ua.isActive === false;
+}
+
 function requestNative(el: HTMLElement): Promise<void> {
   const e = el as FsElement;
   try {
@@ -287,7 +299,8 @@ export function useFullscreen<T extends HTMLElement>(ref: RefObject<T | null>, o
     rememberFocus(el);
     el.setAttribute("data-fancy-3d-fullscreen", "true");
     applyBackdrop(el);
-    if (latest.current.modeOption === "auto" && nativeFullscreenSupported(el)) {
+    // No gesture (an agent's request): the browser would refuse and warn, so expand directly.
+    if (latest.current.modeOption === "auto" && nativeFullscreenSupported(el) && !lacksUserGesture()) {
       actual.current = "pending";
       requestNative(el).then(
         () => {
