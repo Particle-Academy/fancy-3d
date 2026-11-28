@@ -15,6 +15,8 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-28
+
 ### Added
 
 - **Theme, unit scale and camera framing are now defined once, in the core,
