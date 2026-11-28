@@ -412,6 +412,17 @@ describe("useFullscreen: the fallback (no Fullscreen API, e.g. iOS Safari)", () 
   });
 });
 
+describe("useFullscreen: enabled", () => {
+  it("enabled: false touches nothing: no handle attribute, no full screen", async () => {
+    const view = mount(<Viewer options={{ enabled: false, defaultFullscreen: true }} />);
+    await flush();
+    expect(viewer().hasAttribute("data-fancy-3d-fullscreen")).toBe(false);
+    expect(document.fullscreenElement).toBe(null);
+    expect(viewer().style.position).toBe("");
+    view.unmount();
+  });
+});
+
 describe("FullscreenButton", () => {
   it("renders nothing outside a viewer", () => {
     const view = mount(<FullscreenButton />);

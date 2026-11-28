@@ -69,6 +69,7 @@ function Viewer() {
 | `closeOnEscape` | `true` | Esc leaves expanded mode |
 | `zIndex` | `50` | Expanded mode's stacking order |
 | `labels` | English | `{ enter, exit }`: the button's accessible names |
+| `enabled` | `true` | `false`: inert (no attribute, no listeners), for a viewer nested in one that owns full screen |
 
 Returns a `FullscreenController`: `fullscreen`, `mode` (`"native"`,
 `"expanded"` or null), `nativeSupported`, `setFullscreen(on, { source? })` (the

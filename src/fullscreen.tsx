@@ -73,6 +73,12 @@ export interface UseFullscreenOptions {
   /** Stacking order in expanded mode. Default 50, as react-fancy's Modal: its popups (also 50) open above. */
   zIndex?: number;
   labels?: Partial<FullscreenLabels>;
+  /**
+   * False makes the hook inert: no attribute, no listener, no full screen. For
+   * a viewer nested in another that owns full screen (a Stage inside
+   * fancy-graph's GraphView3D), which then uses the outer controller. Default true.
+   */
+  enabled?: boolean;
 }
 
 export interface FullscreenController {
@@ -170,7 +176,7 @@ const FOCUS_TARGET = "canvas[tabindex], [tabindex='0'], button:not([disabled])";
  * `data-fancy-3d-fullscreen-mode="native|expanded"`.
  */
 export function useFullscreen<T extends HTMLElement>(ref: RefObject<T | null>, options: UseFullscreenOptions = {}): FullscreenController {
-  const { fullscreen: controlled, defaultFullscreen = false, onFullscreenChange, mode: modeOption = "auto", closeOnEscape = true, zIndex = 50 } = options;
+  const { fullscreen: controlled, defaultFullscreen = false, onFullscreenChange, mode: modeOption = "auto", closeOnEscape = true, zIndex = 50, enabled = true } = options;
   const labels: FullscreenLabels = { ...DEFAULT_FULLSCREEN_LABELS, ...(options.labels ?? {}) };
   const [inner, setInner] = useState(defaultFullscreen);
   const fullscreen = controlled ?? inner;
@@ -291,7 +297,7 @@ export function useFullscreen<T extends HTMLElement>(ref: RefObject<T | null>, o
   // Mount: the handle attribute, whether the API exists, the browser's own exits.
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !enabled) return;
     if (!el.hasAttribute("data-fancy-3d-fullscreen")) el.setAttribute("data-fancy-3d-fullscreen", "false");
     setNativeSupported(nativeFullscreenSupported(el));
     const onChange = () => {
@@ -318,16 +324,16 @@ export function useFullscreen<T extends HTMLElement>(ref: RefObject<T | null>, o
       leaveDom(el);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [enabled]);
 
   // Follow the requested state.
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !enabled) return;
     if (fullscreen) enterDom(el);
     else leaveDom(el);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fullscreen]);
+  }, [fullscreen, enabled]);
 
   // Esc leaves expanded mode. Capture phase at the window, so it is handled
   // once, before a canvas's own Esc (clear the selection) runs: the same as

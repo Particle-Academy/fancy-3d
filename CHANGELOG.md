@@ -31,8 +31,9 @@ upgrading.
   switch. Controlled with `fullscreen` / `onFullscreenChange(on, { source })`,
   `setFullscreen` as the handle method, `data-fancy-3d-fullscreen` on the root
   and `data-fancy-3d-fullscreen-button` on `<FullscreenButton>`. Also
-  `FullscreenContext`, `useFullscreenContext`, `nativeFullscreenSupported`. It
-  depends on React alone. fancy-3d-three, fancy-3d-babylon and fancy-graph use
+  `FullscreenContext`, `useFullscreenContext`, `nativeFullscreenSupported`.
+  `enabled: false` makes the hook inert, for a viewer nested in another that
+  owns full screen. It depends on React alone. fancy-3d-three, fancy-3d-babylon and fancy-graph use
   it. See `docs/fullscreen.md`.
 - **The DOM `<Canvas>` goes full screen**: `fullscreen`, `defaultFullscreen`,
   `onFullscreenChange` and `fullscreenLabels` props, and `<Canvas.Controls>`
