@@ -43,13 +43,13 @@ export function CanvasControls({
   };
 
   const btnClass =
-    "flex h-8 w-8 items-center justify-center rounded-md text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-300 transition-colors";
+    "flex h-8 w-8 items-center justify-center rounded-md text-[color:var(--fancy-text-muted,var(--color-zinc-500))] hover:bg-[color:var(--fancy-surface-muted,var(--color-zinc-100))] hover:text-[color:var(--fancy-text-soft,var(--color-zinc-700))] dark:hover:bg-[color:var(--fancy-surface-muted-dark,var(--color-zinc-800))] dark:hover:text-[color:var(--fancy-text-soft-dark,var(--color-zinc-300))] transition-colors";
 
   return (
     <div
       data-react-fancy-canvas-controls=""
       className={cn(
-        "absolute bottom-3 left-3 flex gap-1 rounded-lg border border-zinc-200 bg-white/90 p-1 shadow-sm dark:border-zinc-700 dark:bg-zinc-900/90",
+        "absolute bottom-3 left-3 flex gap-1 rounded-lg border border-[color:var(--fancy-border,var(--color-zinc-200))] bg-white/90 p-1 shadow-sm dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))] dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/90",
         className,
       )}
     >

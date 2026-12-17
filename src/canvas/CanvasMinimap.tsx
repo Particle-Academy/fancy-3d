@@ -27,7 +27,7 @@ export function CanvasMinimap({ width = 150, height = 100, className }: CanvasMi
     <div
       data-react-fancy-canvas-minimap=""
       className={cn(
-        "absolute right-3 bottom-3 overflow-hidden rounded-lg border border-zinc-200 bg-white/90 dark:border-zinc-700 dark:bg-zinc-900/90",
+        "absolute right-3 bottom-3 overflow-hidden rounded-lg border border-[color:var(--fancy-border,var(--color-zinc-200))] bg-white/90 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))] dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/90",
         className,
       )}
       style={{ width, height }}
@@ -41,7 +41,7 @@ export function CanvasMinimap({ width = 150, height = 100, className }: CanvasMi
             width={Math.max(rect.width * scale, 4)}
             height={Math.max(rect.height * scale, 3)}
             rx={1}
-            className="fill-blue-400/60"
+            className="fill-[color:var(--fancy-p-info-400,var(--color-blue-400))]/60"
           />
         ))}
         {/* Viewport indicator */}
@@ -53,7 +53,7 @@ export function CanvasMinimap({ width = 150, height = 100, className }: CanvasMi
           fill="none"
           stroke="currentColor"
           strokeWidth={1}
-          className="text-blue-500"
+          className="text-[color:var(--fancy-p-info-500,var(--color-blue-500))]"
         />
       </svg>
     </div>

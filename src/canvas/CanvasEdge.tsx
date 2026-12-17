@@ -38,7 +38,7 @@ export function CanvasEdge({
   if (!path) return null;
 
   return (
-    <g data-react-fancy-canvas-edge="" className={cn("text-zinc-300 dark:text-zinc-600", className)}>
+    <g data-react-fancy-canvas-edge="" className={cn("text-[color:var(--fancy-p-neutral-300,var(--color-zinc-300))] dark:text-[color:var(--fancy-p-neutral-600,var(--color-zinc-600))]", className)}>
       <path
         d={path.d}
         fill="none"
@@ -52,7 +52,7 @@ export function CanvasEdge({
       />
       {label && (
         <foreignObject x={path.midX - 40} y={path.midY - 12} width={80} height={24}>
-          <div className="flex items-center justify-center text-xs text-zinc-500">{label}</div>
+          <div className="flex items-center justify-center text-xs text-[color:var(--fancy-text-muted,var(--color-zinc-500))]">{label}</div>
         </foreignObject>
       )}
     </g>

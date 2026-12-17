@@ -47,9 +47,9 @@ function ScreenWidget({ spec }: { spec: ScreenSpec }) {
       >
         {spec.content.type === "label" && (
           <div className="flex h-full w-full flex-col items-center justify-center text-center">
-            <div className="text-lg font-bold text-zinc-100">{spec.content.title}</div>
+            <div className="text-lg font-bold text-[color:var(--fancy-p-neutral-100,var(--color-zinc-100))]">{spec.content.title}</div>
             {spec.content.subtitle && (
-              <div className="mt-1 text-xs text-zinc-400">{spec.content.subtitle}</div>
+              <div className="mt-1 text-xs text-[color:var(--fancy-text-faint,var(--color-zinc-400))]">{spec.content.subtitle}</div>
             )}
           </div>
         )}
@@ -114,17 +114,17 @@ function renderWidget(spec: WidgetSpec): ReactNode {
       return (
         <Card className="h-full">
           <Card.Body>
-            <div className="text-xs font-medium tracking-wide text-zinc-500 uppercase">{spec.label}</div>
+            <div className="text-xs font-medium tracking-wide text-[color:var(--fancy-text-muted,var(--color-zinc-500))] uppercase">{spec.label}</div>
             <div className="mt-1 flex items-baseline gap-2">
-              <div className="text-2xl font-bold text-zinc-900 dark:text-zinc-100">{spec.value}</div>
+              <div className="text-2xl font-bold text-[color:var(--fancy-text,var(--color-zinc-900))] dark:text-[color:var(--fancy-text-dark,var(--color-zinc-100))]">{spec.value}</div>
               {spec.delta && (
                 <span
                   className={
                     spec.trend === "up"
-                      ? "text-xs font-medium text-emerald-600"
+                      ? "text-xs font-medium text-[color:var(--fancy-p-success-600,var(--color-emerald-600))]"
                       : spec.trend === "down"
                       ? "text-xs font-medium text-rose-600"
-                      : "text-xs font-medium text-zinc-500"
+                      : "text-xs font-medium text-[color:var(--fancy-text-muted,var(--color-zinc-500))]"
                   }
                 >
                   {spec.delta}
@@ -139,7 +139,7 @@ function renderWidget(spec: WidgetSpec): ReactNode {
       return (
         <Card className="h-full">
           <Card.Body className="flex h-full flex-col">
-            <div className="mb-2 text-xs font-medium tracking-wide text-zinc-500 uppercase">{spec.title}</div>
+            <div className="mb-2 text-xs font-medium tracking-wide text-[color:var(--fancy-text-muted,var(--color-zinc-500))] uppercase">{spec.title}</div>
             <div className="min-h-0 flex-1">
               <Sparkline values={spec.series} variant={spec.variant} color={spec.color} />
             </div>
@@ -152,11 +152,11 @@ function renderWidget(spec: WidgetSpec): ReactNode {
         <Card className="h-full">
           <Card.Body className="flex h-full gap-2">
             {spec.columns.map((col) => (
-              <div key={col.title} className="flex flex-1 flex-col rounded-lg bg-zinc-50 p-2 dark:bg-zinc-800/50">
-                <div className="mb-2 text-[10px] font-semibold tracking-wider text-zinc-500 uppercase">{col.title}</div>
+              <div key={col.title} className="flex flex-1 flex-col rounded-lg bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] p-2 dark:bg-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]/50">
+                <div className="mb-2 text-[10px] font-semibold tracking-wider text-[color:var(--fancy-text-muted,var(--color-zinc-500))] uppercase">{col.title}</div>
                 <div className="flex flex-col gap-1.5">
                   {col.cards.map((c) => (
-                    <div key={c} className="rounded border border-zinc-200 bg-white px-2 py-1.5 text-xs dark:border-zinc-700 dark:bg-zinc-900">
+                    <div key={c} className="rounded border border-[color:var(--fancy-border,var(--color-zinc-200))] bg-white px-2 py-1.5 text-xs dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))] dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]">
                       {c}
                     </div>
                   ))}
@@ -171,13 +171,13 @@ function renderWidget(spec: WidgetSpec): ReactNode {
       return (
         <Card className="h-full">
           <Card.Body className="flex h-full flex-col">
-            <div className="mb-2 text-xs font-medium tracking-wide text-zinc-500 uppercase">{spec.title}</div>
+            <div className="mb-2 text-xs font-medium tracking-wide text-[color:var(--fancy-text-muted,var(--color-zinc-500))] uppercase">{spec.title}</div>
             <div className="min-h-0 flex-1 overflow-auto">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="text-left text-zinc-500">
+                  <tr className="text-left text-[color:var(--fancy-text-muted,var(--color-zinc-500))]">
                     {spec.columns.map((c) => (
-                      <th key={c} className="border-b border-zinc-200 py-1.5 font-medium dark:border-zinc-700">
+                      <th key={c} className="border-b border-[color:var(--fancy-border,var(--color-zinc-200))] py-1.5 font-medium dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))]">
                         {c}
                       </th>
                     ))}
@@ -185,9 +185,9 @@ function renderWidget(spec: WidgetSpec): ReactNode {
                 </thead>
                 <tbody>
                   {spec.rows.map((row, i) => (
-                    <tr key={i} className="text-zinc-700 dark:text-zinc-300">
+                    <tr key={i} className="text-[color:var(--fancy-text-soft,var(--color-zinc-700))] dark:text-[color:var(--fancy-text-soft-dark,var(--color-zinc-300))]">
                       {row.map((cell, j) => (
-                        <td key={j} className="border-b border-zinc-100 py-1.5 dark:border-zinc-800">
+                        <td key={j} className="border-b border-[color:var(--fancy-p-neutral-100,var(--color-zinc-100))] py-1.5 dark:border-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]">
                           {cell}
                         </td>
                       ))}
@@ -228,16 +228,16 @@ function renderWidget(spec: WidgetSpec): ReactNode {
       return (
         <Card className="h-full">
           <Card.Body className="flex h-full flex-col gap-2">
-            <div className="text-xs font-medium tracking-wide text-zinc-500 uppercase">{spec.title}</div>
+            <div className="text-xs font-medium tracking-wide text-[color:var(--fancy-text-muted,var(--color-zinc-500))] uppercase">{spec.title}</div>
             {spec.fields.map((f) => (
               <div key={f.id} className="flex items-center justify-between gap-2">
-                <label className="text-xs text-zinc-600 dark:text-zinc-400">{f.label}</label>
+                <label className="text-xs text-[color:var(--fancy-text-subtle,var(--color-zinc-600))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-zinc-400))]">{f.label}</label>
                 {f.type === "switch" ? (
                   <Switch defaultChecked />
                 ) : (
                   <input
                     type={f.type === "number" ? "number" : "text"}
-                    className="w-28 rounded border border-zinc-200 bg-white px-2 py-1 text-xs dark:border-zinc-700 dark:bg-zinc-900"
+                    className="w-28 rounded border border-[color:var(--fancy-border,var(--color-zinc-200))] bg-white px-2 py-1 text-xs dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))] dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]"
                     placeholder={f.label}
                   />
                 )}
@@ -251,7 +251,7 @@ function renderWidget(spec: WidgetSpec): ReactNode {
       return (
         <Card className="h-full">
           <Card.Body>
-            <div className="mb-2 text-xs font-medium tracking-wide text-zinc-500 uppercase">{spec.title}</div>
+            <div className="mb-2 text-xs font-medium tracking-wide text-[color:var(--fancy-text-muted,var(--color-zinc-500))] uppercase">{spec.title}</div>
             <div className="flex flex-wrap gap-2">
               {spec.buttons.map((b) => (
                 <Button
@@ -272,7 +272,7 @@ function renderWidget(spec: WidgetSpec): ReactNode {
       return (
         <Card className="h-full">
           <Card.Body className="flex h-full flex-col">
-            <div className="mb-2 text-xs font-medium tracking-wide text-zinc-500 uppercase">{spec.title}</div>
+            <div className="mb-2 text-xs font-medium tracking-wide text-[color:var(--fancy-text-muted,var(--color-zinc-500))] uppercase">{spec.title}</div>
             <div className="min-h-0 flex-1 overflow-auto">
               <Timeline events={spec.events.map((e) => ({ date: e.at, title: e.label }))} />
             </div>
@@ -285,10 +285,10 @@ function renderWidget(spec: WidgetSpec): ReactNode {
         <Card className="h-full">
           <Card.Body className="flex h-full flex-col">
             <div className="mb-2 flex items-center justify-between">
-              <div className="text-xs font-medium tracking-wide text-zinc-500 uppercase">{spec.title}</div>
+              <div className="text-xs font-medium tracking-wide text-[color:var(--fancy-text-muted,var(--color-zinc-500))] uppercase">{spec.title}</div>
               <Badge size="sm">{spec.language}</Badge>
             </div>
-            <pre className="min-h-0 flex-1 overflow-auto rounded bg-zinc-900 p-2 font-mono text-[11px] leading-relaxed text-zinc-100">
+            <pre className="min-h-0 flex-1 overflow-auto rounded bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))] p-2 font-mono text-[11px] leading-relaxed text-[color:var(--fancy-p-neutral-100,var(--color-zinc-100))]">
               {spec.code}
             </pre>
           </Card.Body>
@@ -299,7 +299,7 @@ function renderWidget(spec: WidgetSpec): ReactNode {
       return (
         <Card className="h-full overflow-hidden">
           <img src={spec.src} alt={spec.alt} className="h-full w-full object-cover" />
-          {spec.caption && <Card.Body className="text-xs text-zinc-500">{spec.caption}</Card.Body>}
+          {spec.caption && <Card.Body className="text-xs text-[color:var(--fancy-text-muted,var(--color-zinc-500))]">{spec.caption}</Card.Body>}
         </Card>
       );
 
@@ -307,8 +307,8 @@ function renderWidget(spec: WidgetSpec): ReactNode {
       return (
         <Card className="h-full">
           <Card.Body>
-            <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{spec.heading}</div>
-            <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">{spec.body}</p>
+            <div className="text-sm font-semibold text-[color:var(--fancy-text,var(--color-zinc-900))] dark:text-[color:var(--fancy-text-dark,var(--color-zinc-100))]">{spec.heading}</div>
+            <p className="mt-1 text-xs text-[color:var(--fancy-text-subtle,var(--color-zinc-600))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-zinc-400))]">{spec.body}</p>
           </Card.Body>
         </Card>
       );
@@ -326,8 +326,8 @@ function renderWidget(spec: WidgetSpec): ReactNode {
             <span className="font-mono text-[10px] text-white/85">{spec.path}</span>
           </div>
           <Card.Body className="flex flex-1 flex-col">
-            <div className="text-base font-extrabold text-zinc-900 dark:text-zinc-100">{spec.name}</div>
-            <p className="mt-1 flex-1 text-xs text-zinc-500">{spec.description}</p>
+            <div className="text-base font-extrabold text-[color:var(--fancy-text,var(--color-zinc-900))] dark:text-[color:var(--fancy-text-dark,var(--color-zinc-100))]">{spec.name}</div>
+            <p className="mt-1 flex-1 text-xs text-[color:var(--fancy-text-muted,var(--color-zinc-500))]">{spec.description}</p>
             <span className="mt-2 inline-flex items-center self-start rounded-md px-2 py-1 text-[11px] font-semibold" style={{ background: spec.accent, color: "#0f172a" }}>
               Open demo →
             </span>
