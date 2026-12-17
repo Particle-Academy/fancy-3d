@@ -100,7 +100,8 @@ export {
   frameScene,
 } from "./frame";
 export type { SceneBounds, WorldPlacement, SceneFrame, SceneFrameOptions } from "./frame";
-export { SCENE_PALETTES, DARK_THEME_SELECTOR, resolveSceneTheme, scenePalette } from "./theme";
+export { SCENE_PALETTES, SCENE_PALETTE_TOKENS, DARK_THEME_SELECTOR, resolveSceneTheme, scenePalette } from "./theme";
+export { resolveTokenColor, tokenFallback } from "./token-color";
 export type { SceneTheme, ScenePalette } from "./theme";
 export { paintWidget } from "./paint";
 export type { PaintWidgetOptions } from "./paint";

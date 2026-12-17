@@ -1,3 +1,5 @@
+import { fallbackTable, resolveTable } from "./token-color";
+
 /**
  * The scene theme — defined ONCE, here, for every renderer.
  *
@@ -50,49 +52,65 @@ export interface ScenePalette {
   codeText: string;
 }
 
-export const SCENE_PALETTES: Record<SceneTheme, ScenePalette> = {
+/**
+ * The palettes as kit tokens. Each colour reads the react-fancy token whose
+ * role it plays (the card face is `--fancy-surface`, body text
+ * `--fancy-text-soft`, ...) or the `--fancy-p-*` primitive for its step, with
+ * the colour it always had as the fallback. Indigo accents and rose danger are
+ * hues the primitive scales do not cover, so they stay literal.
+ */
+export const SCENE_PALETTE_TOKENS: Record<SceneTheme, Record<keyof ScenePalette, string>> = {
   light: {
-    canvas: "#fafafa",
+    canvas: "var(--fancy-p-neutral-50,#fafafa)",
     grid: "rgba(161, 161, 170, 0.3)",
-    card: "#ffffff",
-    cardBorder: "#e4e4e7",
-    edge: "#d4d4d8",
-    text: "#18181b",
-    body: "#3f3f46",
-    muted: "#71717a",
-    subtle: "#f4f4f5",
+    card: "var(--fancy-surface,#ffffff)",
+    cardBorder: "var(--fancy-border,#e4e4e7)",
+    edge: "var(--fancy-p-neutral-300,#d4d4d8)",
+    text: "var(--fancy-text,#18181b)",
+    body: "var(--fancy-text-soft,#3f3f46)",
+    muted: "var(--fancy-text-muted,#71717a)",
+    subtle: "var(--fancy-surface-muted,#f4f4f5)",
     accent: "#6366f1",
     onAccent: "#ffffff",
-    avatar: "#e4e4e7",
-    avatarText: "#3f3f46",
-    success: "#059669",
-    warning: "#d97706",
+    avatar: "var(--fancy-p-neutral-200,#e4e4e7)",
+    avatarText: "var(--fancy-p-neutral-700,#3f3f46)",
+    success: "var(--fancy-p-success-600,#059669)",
+    warning: "var(--fancy-p-warning-600,#d97706)",
     danger: "#e11d48",
-    info: "#2563eb",
-    code: "#18181b",
-    codeText: "#f4f4f5",
+    info: "var(--fancy-p-info-600,#2563eb)",
+    code: "var(--fancy-p-neutral-900,#18181b)",
+    codeText: "var(--fancy-p-neutral-100,#f4f4f5)",
   },
   dark: {
-    canvas: "#09090b",
+    canvas: "var(--fancy-p-neutral-950,#09090b)",
     grid: "rgba(161, 161, 170, 0.3)",
-    card: "#18181b",
-    cardBorder: "#3f3f46",
-    edge: "#27272a",
-    text: "#f4f4f5",
-    body: "#d4d4d8",
-    muted: "#a1a1aa",
-    subtle: "#27272a",
+    card: "var(--fancy-surface-dark,#18181b)",
+    cardBorder: "var(--fancy-border-dark,#3f3f46)",
+    edge: "var(--fancy-p-neutral-800,#27272a)",
+    text: "var(--fancy-text-dark,#f4f4f5)",
+    body: "var(--fancy-text-soft-dark,#d4d4d8)",
+    muted: "var(--fancy-text-muted-dark,#a1a1aa)",
+    subtle: "var(--fancy-surface-muted-dark,#27272a)",
     accent: "#818cf8",
     onAccent: "#ffffff",
-    avatar: "#3f3f46",
-    avatarText: "#e4e4e7",
-    success: "#10b981",
-    warning: "#f59e0b",
+    avatar: "var(--fancy-p-neutral-700,#3f3f46)",
+    avatarText: "var(--fancy-p-neutral-200,#e4e4e7)",
+    success: "var(--fancy-p-success-500,#10b981)",
+    warning: "var(--fancy-p-warning-500,#f59e0b)",
     danger: "#f43f5e",
-    info: "#60a5fa",
-    code: "#09090b",
-    codeText: "#f4f4f5",
+    info: "var(--fancy-p-info-400,#60a5fa)",
+    code: "var(--fancy-p-neutral-950,#09090b)",
+    codeText: "var(--fancy-p-neutral-100,#f4f4f5)",
   },
+};
+
+/**
+ * The palettes at their fallbacks: exactly the colours this module has always
+ * exported, with no DOM. An adapter that reads these renders what it always did.
+ */
+export const SCENE_PALETTES: Record<SceneTheme, ScenePalette> = {
+  light: fallbackTable(SCENE_PALETTE_TOKENS.light),
+  dark: fallbackTable(SCENE_PALETTE_TOKENS.dark),
 };
 
 /** The selector react-fancy's `dark` variant matches (`.dark` or `[data-theme="dark"]`). */
@@ -112,7 +130,12 @@ export function resolveSceneTheme(theme?: SceneTheme | "auto", el?: Element | nu
   return start.closest(DARK_THEME_SELECTOR) ? "dark" : "light";
 }
 
-/** The palette for a theme (resolving `"auto"` / undefined as `resolveSceneTheme` does). */
+/**
+ * The palette for a theme (resolving `"auto"` / undefined as `resolveSceneTheme` does),
+ * with each colour resolved against the kit tokens in scope at `el`: a host that sets
+ * `--fancy-surface` or a `--fancy-p-*` primitive repaints painted widgets too. With no
+ * token set it equals `SCENE_PALETTES[theme]`.
+ */
 export function scenePalette(theme?: SceneTheme | "auto", el?: Element | null): ScenePalette {
-  return SCENE_PALETTES[resolveSceneTheme(theme, el)];
+  return resolveTable(SCENE_PALETTE_TOKENS[resolveSceneTheme(theme, el)], el);
 }

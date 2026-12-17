@@ -13,7 +13,7 @@
  */
 import type { WidgetSpec } from "./scene";
 import { DEFAULT_NODE_SIZE } from "./frame";
-import { SCENE_PALETTES, scenePalette, type ScenePalette, type SceneTheme } from "./theme";
+import { scenePalette, type ScenePalette, type SceneTheme } from "./theme";
 
 const SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -480,7 +480,7 @@ export interface PaintWidgetOptions {
 
 function paletteOf(theme: PaintWidgetOptions["theme"]): ScenePalette {
   if (theme && typeof theme === "object") return theme;
-  return theme === "light" || theme === "dark" ? SCENE_PALETTES[theme] : scenePalette();
+  return scenePalette(theme === "light" || theme === "dark" ? theme : undefined);
 }
 
 /**

@@ -15,6 +15,10 @@ upgrading.
 
 ## [Unreleased]
 
+### Added
+
+- **Scene palettes follow the kit tokens.** `SCENE_PALETTE_TOKENS` writes each palette colour as the react-fancy token whose role it plays (card face `--fancy-surface`, body text `--fancy-text-soft`, the dark ones `-dark`) or a `--fancy-p-*` primitive, with its old colour as the fallback. `scenePalette(theme, el)` now resolves them against the tokens in scope at `el`, so a host that sets `--fancy-surface` repaints painted widgets the way it repaints DOM cards. `paintWidget` with an explicit `"light"` / `"dark"` resolves too. **Nothing to do:** `SCENE_PALETTES` is byte-identical, and with no token set every colour is unchanged. Adapters that read `SCENE_PALETTES` directly keep the static colours until they switch to `scenePalette`.
+
 ### Changed
 
 - **Chrome colours read the kit-wide `--fancy-*` tokens.** Hex colours in this package's own chrome (panels, borders, text, focus and selection) now resolve through react-fancy's semantic roles (`--fancy-surface`, `--fancy-text-muted`, `--fancy-border-dark`, ...) or a `--fancy-p-*` primitive, with the same hex as the fallback. Package-local variables keep working and still win when set. **Nothing to do:** with no token set, every colour is unchanged. Document content, data colours and colours handed to a canvas or editor engine stay literal.
