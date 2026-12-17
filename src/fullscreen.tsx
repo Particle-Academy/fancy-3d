@@ -440,7 +440,7 @@ const CORNERS: Record<Exclude<FullscreenButtonPlacement, "inline">, CSSPropertie
  */
 const BUTTON_CSS =
   "[data-fancy-3d-fullscreen-button]:hover { background: var(--fancy-3d-control-bg-hover, rgb(39 39 42 / 0.9)); }" +
-  " [data-fancy-3d-fullscreen-button]:focus-visible { outline: 2px solid var(--fancy-focus, var(--color-blue-500, #3b82f6)); outline-offset: 2px; }";
+  " [data-fancy-3d-fullscreen-button]:focus-visible { outline: 2px solid var(--fancy-focus, var(--color-blue-500, var(--fancy-p-info-500,#3b82f6))); outline-offset: 2px; }";
 
 function Icon({ exit }: { exit: boolean }) {
   // Four corners pointing out (enter) or in (exit).
