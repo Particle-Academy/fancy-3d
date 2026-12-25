@@ -52,7 +52,7 @@ export function CanvasEdge({
       />
       {label && (
         <foreignObject x={path.midX - 40} y={path.midY - 12} width={80} height={24}>
-          <div className="flex items-center justify-center text-xs text-[color:var(--fancy-text-muted,var(--color-zinc-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-zinc-500))]">{label}</div>
+          <div className="flex items-center justify-center text-xs text-[color:var(--fancy-text-muted,var(--color-zinc-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-zinc-400))]">{label}</div>
         </foreignObject>
       )}
     </g>
