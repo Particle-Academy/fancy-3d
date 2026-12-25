@@ -24,7 +24,11 @@ upgrading.
 
 ### Changed
 
-- **Colours read the kit-wide `--fancy-*` tokens.** The Tailwind palette classes in this package now read react-fancy's semantic roles (`--fancy-text-muted`, `--fancy-border-dark`, ...) or its `--fancy-p-*` primitives, and fall back to the exact colour they painted before. **What you have to do:** normally nothing. With no token set, every colour is the one it was. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading. **Not covered yet:** light-mode panels painted plain white (the canvas controls, the minimap, kanban cards and form inputs) stay white, so `--fancy-surface` changes only the dark ones through `--fancy-surface-dark`. If you set `--fancy-text` to a light colour, use dark mode for this package, or that text lands on white. Indigo and rose accents, screen and avatar colours also stay fixed.
+- **Colours read the kit-wide `--fancy-*` tokens.** The Tailwind palette classes in this package now read react-fancy's semantic roles (`--fancy-text-muted`, `--fancy-border-dark`, ...) or its `--fancy-p-*` primitives, and fall back to the exact colour they painted before. **What you have to do:** normally nothing. With no token set, every colour is the one it was. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading. Panels and the text on them move together: cards, the canvas controls, the minimap, table rows, kanban cards and form inputs all read a surface token and a text token. **What stays fixed, because it is scene content:** a screen widget (its bezel, panel and text), the canvas dot grid, edge markers, the indigo accent and selection ring, and text drawn on a colour you pass in.
+
+### Fixed
+
+- **An invalid colour in a token gives the fallback, not black.** `resolveTokenColor`, which painted widgets use, painted black when a `--fancy-*` token held something that is not a colour (a typo, for example). It now returns the token's fallback. Nothing to do.
 
 ### Security
 

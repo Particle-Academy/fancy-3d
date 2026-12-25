@@ -56,8 +56,8 @@ export interface ScenePalette {
  * The palettes as kit tokens. Each colour reads the react-fancy token whose
  * role it plays (the card face is `--fancy-surface`, body text
  * `--fancy-text-soft`, ...) or the `--fancy-p-*` primitive for its step, with
- * the colour it always had as the fallback. Indigo accents and rose danger are
- * hues the primitive scales do not cover, so they stay literal.
+ * the colour it always had as the fallback. The indigo accent is a hue the
+ * primitive scales do not cover, so it and the text on it stay literal.
  */
 export const SCENE_PALETTE_TOKENS: Record<SceneTheme, Record<keyof ScenePalette, string>> = {
   light: {
@@ -76,7 +76,7 @@ export const SCENE_PALETTE_TOKENS: Record<SceneTheme, Record<keyof ScenePalette,
     avatarText: "var(--fancy-p-neutral-700,#3f3f46)",
     success: "var(--fancy-p-success-600,#059669)",
     warning: "var(--fancy-p-warning-600,#d97706)",
-    danger: "#e11d48",
+    danger: "var(--fancy-p-danger-600,#e11d48)",
     info: "var(--fancy-p-info-600,#2563eb)",
     code: "var(--fancy-p-neutral-900,#18181b)",
     codeText: "var(--fancy-p-neutral-100,#f4f4f5)",
@@ -97,7 +97,7 @@ export const SCENE_PALETTE_TOKENS: Record<SceneTheme, Record<keyof ScenePalette,
     avatarText: "var(--fancy-p-neutral-200,#e4e4e7)",
     success: "var(--fancy-p-success-500,#10b981)",
     warning: "var(--fancy-p-warning-500,#f59e0b)",
-    danger: "#f43f5e",
+    danger: "var(--fancy-p-danger-500,#f43f5e)",
     info: "var(--fancy-p-info-400,#60a5fa)",
     code: "var(--fancy-p-neutral-950,#09090b)",
     codeText: "var(--fancy-p-neutral-100,#f4f4f5)",

@@ -27,7 +27,7 @@ export function CanvasMinimap({ width = 150, height = 100, className }: CanvasMi
     <div
       data-react-fancy-canvas-minimap=""
       className={cn(
-        "absolute right-3 bottom-3 overflow-hidden rounded-lg border border-[color:var(--fancy-border,var(--color-zinc-200))] bg-white/90 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))] dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/90",
+        "absolute right-3 bottom-3 overflow-hidden rounded-lg border border-[color:var(--fancy-border,var(--color-zinc-200))] bg-[color:var(--fancy-surface,var(--color-white))]/90 dark:border-[color:var(--fancy-border-dark,var(--color-zinc-700))] dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]/90",
         className,
       )}
       style={{ width, height }}
