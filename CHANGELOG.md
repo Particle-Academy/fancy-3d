@@ -15,6 +15,8 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-26
+
 ### Changed
 
 - **Screens, edge markers and the accent read the kit's `--fancy-*` tokens.** 0.8.0 left them fixed. A screen widget is dark in either theme, so it reads `--fancy-p-neutral-950` (bezel), `--fancy-surface-dark` (panel), `--fancy-text-dark`, `--fancy-text-muted-dark` and `--fancy-text-faint-dark` (text), and `--fancy-p-success-500` / `--fancy-p-neutral-600` (light). Edge markers read `--fancy-p-neutral-500`. The accent (selection ring, primary button, default chart line) reads `--fancy-p-accent-400`, `-500` and `-600`, still indigo by default. The DOM and painted widgets read the same tokens; a painted screen reads them at the document root. Text on the accent and on a colour you pass in stays fixed. **What to do:** normally nothing. With no token set every colour is the same, in light and dark. If your app already sets these tokens, look at a scene once after upgrading. `SCENE_PALETTES` is unchanged; code that reads `SCENE_PALETTE_TOKENS[mode].accent` now gets a `var()` string.
