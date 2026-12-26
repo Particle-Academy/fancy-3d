@@ -201,18 +201,18 @@ function CanvasRoot({
           <defs>
             {/* Generic markers */}
             <marker id="canvas-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-              <path d="M0,0 L10,5 L0,10 Z" fill="#71717a" />
+              <path d="M0,0 L10,5 L0,10 Z" fill="var(--fancy-p-neutral-500,#71717a)" />
             </marker>
             <marker id="canvas-circle" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-              <circle cx="5" cy="5" r="3.5" fill="#71717a" />
+              <circle cx="5" cy="5" r="3.5" fill="var(--fancy-p-neutral-500,#71717a)" />
             </marker>
             <marker id="canvas-diamond" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="10" markerHeight="10" orient="auto">
-              <polygon points="6,0 12,6 6,12 0,6" fill="none" stroke="#71717a" strokeWidth="1.5" />
+              <polygon points="6,0 12,6 6,12 0,6" fill="none" stroke="var(--fancy-p-neutral-500,#71717a)" strokeWidth="1.5" />
             </marker>
 
             {/* ERD: "one" perpendicular bar at path endpoint */}
             <marker id="canvas-one" viewBox="0 0 2 16" refX="1" refY="8" markerWidth="2" markerHeight="14" orient="auto">
-              <line x1="1" y1="0" x2="1" y2="16" stroke="#71717a" strokeWidth="2" />
+              <line x1="1" y1="0" x2="1" y2="16" stroke="var(--fancy-p-neutral-500,#71717a)" strokeWidth="2" />
             </marker>
 
             {/* ERD: crow's foot at path endpoint — fork fans backward along the line */}
@@ -221,10 +221,10 @@ function CanvasRoot({
                 refX=16 places the rightmost edge at the endpoint (entity side).
                 Fan lines go from right (x=16, entity) back-left into the line. */}
             <marker id="canvas-crow-foot" viewBox="0 0 16 16" refX="16" refY="8" markerWidth="14" markerHeight="14" orient="auto">
-              <line x1="16" y1="8" x2="0" y2="0" stroke="#71717a" strokeWidth="2" strokeLinecap="round" />
-              <line x1="16" y1="8" x2="0" y2="8" stroke="#71717a" strokeWidth="2" strokeLinecap="round" />
-              <line x1="16" y1="8" x2="0" y2="16" stroke="#71717a" strokeWidth="2" strokeLinecap="round" />
-              <line x1="16" y1="0" x2="16" y2="16" stroke="#71717a" strokeWidth="2" strokeLinecap="round" />
+              <line x1="16" y1="8" x2="0" y2="0" stroke="var(--fancy-p-neutral-500,#71717a)" strokeWidth="2" strokeLinecap="round" />
+              <line x1="16" y1="8" x2="0" y2="8" stroke="var(--fancy-p-neutral-500,#71717a)" strokeWidth="2" strokeLinecap="round" />
+              <line x1="16" y1="8" x2="0" y2="16" stroke="var(--fancy-p-neutral-500,#71717a)" strokeWidth="2" strokeLinecap="round" />
+              <line x1="16" y1="0" x2="16" y2="16" stroke="var(--fancy-p-neutral-500,#71717a)" strokeWidth="2" strokeLinecap="round" />
             </marker>
           </defs>
           {edges}

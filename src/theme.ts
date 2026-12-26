@@ -56,8 +56,9 @@ export interface ScenePalette {
  * The palettes as kit tokens. Each colour reads the react-fancy token whose
  * role it plays (the card face is `--fancy-surface`, body text
  * `--fancy-text-soft`, ...) or the `--fancy-p-*` primitive for its step, with
- * the colour it always had as the fallback. The indigo accent is a hue the
- * primitive scales do not cover, so it and the text on it stay literal.
+ * the colour it always had as the fallback. The accent
+ * is indigo until a host sets `--fancy-p-accent-*`; the kit has no token for the
+ * text on it, so that stays literal.
  */
 export const SCENE_PALETTE_TOKENS: Record<SceneTheme, Record<keyof ScenePalette, string>> = {
   light: {
@@ -70,7 +71,7 @@ export const SCENE_PALETTE_TOKENS: Record<SceneTheme, Record<keyof ScenePalette,
     body: "var(--fancy-text-soft,#3f3f46)",
     muted: "var(--fancy-text-muted,#71717a)",
     subtle: "var(--fancy-surface-muted,#f4f4f5)",
-    accent: "#6366f1",
+    accent: "var(--fancy-p-accent-500,#6366f1)",
     onAccent: "#ffffff",
     avatar: "var(--fancy-p-neutral-200,#e4e4e7)",
     avatarText: "var(--fancy-p-neutral-700,#3f3f46)",
@@ -91,7 +92,7 @@ export const SCENE_PALETTE_TOKENS: Record<SceneTheme, Record<keyof ScenePalette,
     body: "var(--fancy-text-soft-dark,#d4d4d8)",
     muted: "var(--fancy-text-muted-dark,#a1a1aa)",
     subtle: "var(--fancy-surface-muted-dark,#27272a)",
-    accent: "#818cf8",
+    accent: "var(--fancy-p-accent-400,#818cf8)",
     onAccent: "#ffffff",
     avatar: "var(--fancy-p-neutral-700,#3f3f46)",
     avatarText: "var(--fancy-p-neutral-200,#e4e4e7)",
@@ -111,6 +112,22 @@ export const SCENE_PALETTE_TOKENS: Record<SceneTheme, Record<keyof ScenePalette,
 export const SCENE_PALETTES: Record<SceneTheme, ScenePalette> = {
   light: fallbackTable(SCENE_PALETTE_TOKENS.light),
   dark: fallbackTable(SCENE_PALETTE_TOKENS.dark),
+};
+
+/**
+ * A screen widget is dark hardware in either theme, so every part reads a `-dark`
+ * role or a primitive, and the panel and the text on it move together. The DOM
+ * and the painted screen both read this table.
+ */
+export const SCREEN_TOKENS = {
+  bezel: "var(--fancy-p-neutral-950,#0b0f17)",
+  background: "var(--fancy-surface-dark,#020617)",
+  title: "var(--fancy-text-dark,#f4f4f5)",
+  subtitle: "var(--fancy-text-muted-dark,#a1a1aa)",
+  /** Stands in for an image the painted screen cannot show. */
+  imageLabel: "var(--fancy-text-faint-dark,#71717a)",
+  lightOn: "var(--fancy-p-success-500,#10b981)",
+  lightOff: "var(--fancy-p-neutral-600,#475569)",
 };
 
 /** The selector react-fancy's `dark` variant matches (`.dark` or `[data-theme="dark"]`). */

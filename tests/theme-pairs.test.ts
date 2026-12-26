@@ -44,20 +44,18 @@ function unpairedIn(source: string): string[] {
 }
 
 const ALLOWED: Record<string, string[]> = {
-  // Scene content: edge markers and the dot grid.
-  "canvas/Canvas.tsx": ["#71717a", "rgb(161 161 170 / 0.3)"],
+  // Scene content: the dot grid.
+  "canvas/Canvas.tsx": ["rgb(161 161 170 / 0.3)"],
   "dom.tsx": [
-    // A screen is a scene object: its bezel, panel, text, glare and light are fixed together.
-    "#0b0f17", "#020617", "text-zinc-100", "text-zinc-400", "from-white/5", "#10b981", "#475569",
-    // The default series colour, and the text on a page's own accent colour.
-    "#6366f1", "bg-white/20", "text-white", "text-white/85", "#0f172a",
-    // The selection ring.
-    "ring-indigo-500",
+    // The glare on a screen.
+    "from-white/5",
+    // The text on a page's own accent colour.
+    "bg-white/20", "text-white", "text-white/85", "#0f172a",
   ],
-  // The same objects, painted. #71717a is a screen's image label; the last one is withAlpha building a colour.
-  "paint.ts": ["#ffffff", "#0f172a", "#0b0f17", "#020617", "#f4f4f5", "#a1a1aa", "#71717a", "#10b981", "#475569", "rgba(255,255,255,0.2)", "rgba(255,255,255,0.85)", "rgba(${(n >> 16)"],
-  // The canvas dot grid, and the indigo accent with the text on it.
-  "theme.ts": ["rgba(161, 161, 170, 0.3)", "#6366f1", "#818cf8", "#ffffff"],
+  // The same text on a page's accent colour, painted; the last one is withAlpha building a colour.
+  "paint.ts": ["#ffffff", "#0f172a", "rgba(255,255,255,0.2)", "rgba(255,255,255,0.85)", "rgba(${(n >> 16)"],
+  // The canvas dot grid, and the text on the accent, which has no token.
+  "theme.ts": ["rgba(161, 161, 170, 0.3)", "#ffffff"],
   // The full-screen button floats over any scene: fixed text on a fixed dark fill, each with its own --fancy-3d-control-* variable.
   "fullscreen.tsx": ["#fafafa", "rgb(24 24 27 / 0.72)", "rgb(255 255 255 / 0.16)", "rgb(39 39 42 / 0.9)", "rgb(255, 255, 255)"],
   // Not painted: the two probes that tell an invalid colour apart.

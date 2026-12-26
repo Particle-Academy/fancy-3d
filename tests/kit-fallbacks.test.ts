@@ -43,6 +43,9 @@ const KEPT: Record<string, string> = {
   "border-dark = zinc-800": "the same hairline",
   "surface-muted = zinc-50": "a kanban column, one step quieter than a chip",
   "p-danger-600 = rose-600": "a falling value's own rose",
+  "p-accent-500 = indigo-500": "the scene accent has always been indigo",
+  "p-accent-600 = indigo-600": "the same",
+  "surface-dark = #020617": "a screen widget's panel, darker than a card",
 };
 
 const ZINC: Record<string, string> = {

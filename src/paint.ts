@@ -13,7 +13,8 @@
  */
 import type { WidgetSpec } from "./scene";
 import { DEFAULT_NODE_SIZE } from "./frame";
-import { scenePalette, type ScenePalette, type SceneTheme } from "./theme";
+import { SCREEN_TOKENS, scenePalette, type ScenePalette, type SceneTheme } from "./theme";
+import { resolveTable } from "./token-color";
 
 const SANS = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
@@ -56,9 +57,11 @@ function paintLabel(ctx: CanvasRenderingContext2D, text: string, x: number, y: n
 }
 
 function withAlpha(hex: string, alpha: number): string {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (!m) return hex;
-  const n = parseInt(m[1], 16);
+  // A host's token may hold #rgb or #rrggbbaa as well as #rrggbb.
+  const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(hex);
+  const m = short ? null : /^#([0-9a-f]{6})(?:[0-9a-f]{2})?$/i.exec(hex);
+  if (!short && !m) return hex;
+  const n = parseInt(m ? m[1] : short!.slice(1).map((c) => c + c).join(""), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
 }
 
@@ -415,13 +418,14 @@ function paintAtScenePx(ctx: CanvasRenderingContext2D, spec: WidgetSpec, w: numb
   }
 }
 
-/** A hardware-style screen: its own bezel colours, the same in either theme. */
+/** A hardware-style screen: dark in either theme. Its tokens are read at the document root. */
 function paintScreen(ctx: CanvasRenderingContext2D, spec: Extract<WidgetSpec, { kind: "screen" }>, w: number, h: number) {
-  const bezel = spec.bezel ?? "#0b0f17";
+  const colors = resolveTable(SCREEN_TOKENS);
+  const bezel = spec.bezel ?? colors.bezel;
   const t = spec.bezelThickness ?? 14;
   const on = spec.on ?? true;
   const brightness = spec.brightness ?? (on ? 1 : 0.06);
-  const bg = spec.background ?? "#020617";
+  const bg = spec.background ?? colors.background;
   ctx.fillStyle = bezel;
   roundRect(ctx, 0, 0, w, h, 16);
   ctx.fill();
@@ -437,20 +441,20 @@ function paintScreen(ctx: CanvasRenderingContext2D, spec: Extract<WidgetSpec, { 
   ctx.globalAlpha = brightness;
   const c = spec.content;
   if (c.type === "label") {
-    ctx.fillStyle = "#f4f4f5";
+    ctx.fillStyle = colors.title;
     ctx.font = font(700, 18);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(c.title, sw / 2, sh / 2 - (c.subtitle ? 10 : 0));
     if (c.subtitle) {
-      ctx.fillStyle = "#a1a1aa";
+      ctx.fillStyle = colors.subtitle;
       ctx.font = font(400, 12);
       ctx.fillText(c.subtitle, sw / 2, sh / 2 + 12);
     }
   } else if (c.type === "paint") {
     c.paint(ctx, sw, sh);
   } else {
-    ctx.fillStyle = "#71717a";
+    ctx.fillStyle = colors.imageLabel;
     ctx.font = font(500, 12);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -459,7 +463,7 @@ function paintScreen(ctx: CanvasRenderingContext2D, spec: Extract<WidgetSpec, { 
   ctx.globalAlpha = 1;
   ctx.restore();
   ctx.textAlign = "left";
-  ctx.fillStyle = on ? "#10b981" : "#475569";
+  ctx.fillStyle = on ? colors.lightOn : colors.lightOff;
   ctx.beginPath();
   ctx.arc(w - t / 2 - 3, h - t / 2 - 3, 3, 0, Math.PI * 2);
   ctx.fill();

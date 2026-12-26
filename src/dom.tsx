@@ -11,6 +11,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Button, Badge, Card, Callout, Profile, Switch, Timeline } from "@particle-academy/react-fancy";
 import type { ButtonColor } from "@particle-academy/react-fancy";
+import { SCREEN_TOKENS } from "./theme";
 import type { AdapterContext, ActionSpec, ScreenSpec, WidgetAdapter, WidgetSpec } from "./scene";
 
 function ScreenWidget({ spec }: { spec: ScreenSpec }) {
@@ -18,8 +19,8 @@ function ScreenWidget({ spec }: { spec: ScreenSpec }) {
   const t = spec.bezelThickness ?? 14;
   const on = spec.on ?? true;
   const brightness = spec.brightness ?? (on ? 1 : 0.06);
-  const bezel = spec.bezel ?? "#0b0f17";
-  const bg = spec.background ?? "#020617";
+  const bezel = spec.bezel ?? SCREEN_TOKENS.bezel;
+  const bg = spec.background ?? SCREEN_TOKENS.background;
 
   useEffect(() => {
     if (spec.content.type !== "paint") return;
@@ -47,9 +48,9 @@ function ScreenWidget({ spec }: { spec: ScreenSpec }) {
       >
         {spec.content.type === "label" && (
           <div className="flex h-full w-full flex-col items-center justify-center text-center">
-            <div className="text-lg font-bold text-zinc-100">{spec.content.title}</div>
+            <div className="text-lg font-bold text-[color:var(--fancy-text-dark,var(--color-zinc-100))]">{spec.content.title}</div>
             {spec.content.subtitle && (
-              <div className="mt-1 text-xs text-zinc-400">{spec.content.subtitle}</div>
+              <div className="mt-1 text-xs text-[color:var(--fancy-text-muted-dark,var(--color-zinc-400))]">{spec.content.subtitle}</div>
             )}
           </div>
         )}
@@ -61,13 +62,13 @@ function ScreenWidget({ spec }: { spec: ScreenSpec }) {
       </div>
       <span
         className="absolute bottom-2 right-2 h-1.5 w-1.5 rounded-full"
-        style={{ background: on ? "#10b981" : "#475569" }}
+        style={{ background: on ? SCREEN_TOKENS.lightOn : SCREEN_TOKENS.lightOff }}
       />
     </div>
   );
 }
 
-function Sparkline({ values, variant, color = "#6366f1" }: { values: number[]; variant: "line" | "bar" | "area"; color?: string }) {
+function Sparkline({ values, variant, color = "var(--fancy-p-accent-500,#6366f1)" }: { values: number[]; variant: "line" | "bar" | "area"; color?: string }) {
   const w = 100;
   const h = 40;
   const max = Math.max(...values, 1);
@@ -103,6 +104,10 @@ function actionColorFor(b: ActionSpec["buttons"][number]): ButtonColor | undefin
   if (b.variant === "primary") return "indigo";
   return undefined;
 }
+
+/** The primary button's indigo, read through the accent scale as the painted button does. */
+const primaryButton =
+  "bg-[color:var(--fancy-p-accent-500,var(--color-indigo-500))] border-[color:var(--fancy-p-accent-600,var(--color-indigo-600))] hover:bg-[color:var(--fancy-p-accent-600,var(--color-indigo-600))] dark:bg-[color:var(--fancy-p-accent-600,var(--color-indigo-600))] dark:border-[color:var(--fancy-p-accent-500,var(--color-indigo-500))] dark:hover:bg-[color:var(--fancy-p-accent-500,var(--color-indigo-500))]";
 
 function actionVariantFor(b: ActionSpec["buttons"][number]): "default" | "ghost" {
   return b.variant === "ghost" ? "ghost" : "default";
@@ -258,6 +263,7 @@ function renderWidget(spec: WidgetSpec): ReactNode {
                   key={b.label}
                   variant={actionVariantFor(b)}
                   color={actionColorFor(b)}
+                  className={b.variant === "primary" ? primaryButton : undefined}
                   size="sm"
                 >
                   {b.label}
@@ -343,7 +349,7 @@ export const domAdapter: WidgetAdapter<ReactNode> = {
       <div
         className={
           ctx.selected
-            ? "h-full w-full rounded-xl ring-2 ring-indigo-500 ring-offset-2 ring-offset-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] dark:ring-offset-[color:var(--fancy-p-neutral-950,var(--color-zinc-950))]"
+            ? "h-full w-full rounded-xl ring-2 ring-[color:var(--fancy-p-accent-500,var(--color-indigo-500))] ring-offset-2 ring-offset-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] dark:ring-offset-[color:var(--fancy-p-neutral-950,var(--color-zinc-950))]"
             : "h-full w-full"
         }
         onMouseDown={() => ctx.onSelect?.(ctx.nodeId)}
